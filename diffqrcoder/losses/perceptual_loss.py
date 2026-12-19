@@ -60,11 +60,9 @@ class PerceptualLoss(nn.Module):
         )
 
     def forward(self, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
-        return torch.mean(
-            torch.tensor(
-                [
-                    torch.nn.functional.mse_loss(fx, fy)
-                    for fx, fy in zip(self.extractor(x), self.extractor(y))
-                ]
-            )
-        )
+        return torch.stack(
+            [
+                torch.nn.functional.mse_loss(fx, fy)
+                for fx, fy in zip(self.extractor(x), self.extractor(y))
+            ]
+        ).mean()
